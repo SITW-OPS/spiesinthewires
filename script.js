@@ -25,7 +25,7 @@ function rotateHint() {
         hint.textContent = HINT_MESSAGES[hintIndex];
         hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
         hint.style.opacity = '1';
-    }, 300);
+    }, 700);
 }
 
 rotateHint();
