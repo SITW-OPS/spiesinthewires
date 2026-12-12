@@ -127,12 +127,14 @@ body {
 
 
 .release-title {
-  color: #aaa;
+  color: #ddd;
   font-family: Courier New, monospace;
-  font-size: 0.78rem;
-  letter-spacing: 3px;
-  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+  letter-spacing: 3.5px;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
 }
+
 
 .release-links {
   display: flex;
