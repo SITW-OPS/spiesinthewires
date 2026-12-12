@@ -173,7 +173,14 @@ async function handleTransmissionEnd() {
 
 async function beginReception() {
   await wait(STARTUP_DELAY);
-  title.classList.add('visible');
+
+const logo = document.getElementById('sitw-logo');
+if (logo) {
+  logo.style.opacity = '1';
+}
+
+await wait(1000);
+title.classList.add('visible');
   startAmbience();
   await wait(1800);
 
