@@ -55,7 +55,6 @@ body {
   color: #777;
   text-align: center;
   opacity: 1;
-transition: opacity 1.2s ease;
 }
 
 #release {
