@@ -124,3 +124,38 @@ body {
   box-shadow: inset 0 0 260px #000;
   pointer-events: none;
 }
+
+
+.release-title {
+  color: #aaa;
+  font-family: Courier New, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.7rem;
+}
+
+.release-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.release-links a {
+  color: #777;
+  font-family: Courier New, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition:
+    color 1.5s ease,
+    letter-spacing 1.5s ease;
+}
+
+.release-links a:hover {
+  color: #eee;
+  letter-spacing: 3px;
+}
+
+.release-entry + .release-entry {
+  margin-top: 1.8rem;
+}
