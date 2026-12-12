@@ -168,3 +168,14 @@ body {
 .release-entry + .release-entry {
   margin-top: 1.8rem;
 }
+/* SITW LOGO */
+
+#sitw-logo {
+  display: block;
+  width: 110px;
+  max-width: 35%;
+  height: auto;
+  margin: 0 auto 2rem auto;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
