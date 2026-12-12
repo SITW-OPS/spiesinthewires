@@ -180,3 +180,15 @@ body {
   opacity: 0;
   transition: opacity 3s ease;
 }
+.hint {
+  display: grid;
+  place-items: center;
+}
+
+.hint span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition:
+    opacity 1.6s ease,
+    filter 1.6s ease;
+}
