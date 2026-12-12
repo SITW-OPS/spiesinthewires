@@ -4,6 +4,27 @@ const player = document.getElementById('player');
 const machine = document.getElementById('machine');
 const hint = document.querySelector('.hint');
 const release = document.getElementById('release');
+const HINT_MESSAGES = [
+  'Click anywhere to begin reception.',
+  'Klicken Sie irgendwo, um den Empfang zu starten.',
+  '点击任意位置开始接收。',
+  'Klikk hvor som helst for å starte mottaket.',
+  'Haz clic en cualquier lugar para iniciar la recepción.',
+  'Cliquez n’importe où pour commencer la réception.',
+  '아무 곳이나 클릭하여 수신을 시작하세요。'
+];
+
+let hintIndex = 0;
+
+function rotateHint() {
+  if (!hint) return;
+
+  hint.textContent = HINT_MESSAGES[hintIndex];
+  hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
+}
+
+rotateHint();
+setInterval(rotateHint, 1000);
 
 const STARTUP_DELAY = 900;
 const STATUS_INTERVAL_MIN = 5500;
