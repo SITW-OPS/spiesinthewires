@@ -175,18 +175,18 @@ async function beginReception() {
   await wait(STARTUP_DELAY);
   title.classList.add('visible');
   startAmbience();
-  await wait(3200);
+  await wait(1800);
 
   for (const message of INTRO_MESSAGES) {
     showStatus(message);
-    await wait(2100);
+    await wait(1200);
   }
 
   showRandomTransmissionMessage();
   scheduleTransmissionMessages();
   await wait(900);
   playCurrentTransmission();
-  await wait(4200);
+  await wait(2500);
 
   if (release) {
     release.classList.add('visible');
