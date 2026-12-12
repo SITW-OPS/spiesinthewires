@@ -25,11 +25,11 @@ function rotateHint() {
         hint.textContent = HINT_MESSAGES[hintIndex];
         hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
         hint.style.opacity = '1';
-    }, 700);
+    }, 1200);
 }
 
 rotateHint();
-setInterval(rotateHint, 3000);
+setInterval(rotateHint, 5000);
 
 const STARTUP_DELAY = 900;
 const STATUS_INTERVAL_MIN = 5500;
