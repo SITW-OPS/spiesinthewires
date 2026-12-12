@@ -57,6 +57,51 @@ body {
   opacity: 1;
 }
 
+.hint .hint-layer {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.hint .hint-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.hint .hint-out .hint-char {
+  animation: sitw-disintegrate 1.8s ease-in-out forwards;
+}
+
+.hint .hint-in .hint-char {
+  animation: sitw-materialize 1.8s ease-in-out forwards;
+}
+
+@keyframes sitw-disintegrate {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    filter: blur(4px);
+  }
+}
+
+@keyframes sitw-materialize {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+    filter: blur(0);
+  }
+}
+
 #release {
   margin-top: 2.8rem;
   opacity: 0;
