@@ -29,7 +29,7 @@ function rotateHint() {
 }
 
 rotateHint();
-setInterval(rotateHint, 1000);
+setInterval(rotateHint, 3000);
 
 const STARTUP_DELAY = 900;
 const STATUS_INTERVAL_MIN = 5500;
