@@ -25,9 +25,9 @@ function rotateHint() {
     hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
 
     const oldLayer = document.createElement('span');
-    oldLayer.textContent = oldText;
-
     const newLayer = document.createElement('span');
+
+    oldLayer.textContent = oldText;
     newLayer.textContent = newText;
 
     hint.replaceChildren(oldLayer, newLayer);
@@ -37,6 +37,9 @@ function rotateHint() {
 
     newLayer.style.opacity = '0';
     newLayer.style.filter = 'blur(8px)';
+
+    // Force the browser to register the initial visual states.
+    void hint.offsetHeight;
 
     requestAnimationFrame(() => {
         oldLayer.style.opacity = '0';
@@ -48,7 +51,7 @@ function rotateHint() {
 
     setTimeout(() => {
         hint.textContent = newText;
-    }, 1700);
+    }, 1800);
 }
 
 rotateHint();
