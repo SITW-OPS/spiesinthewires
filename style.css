@@ -22,6 +22,7 @@ body {
 #title {
   opacity: 0;
   letter-spacing: 12px;
+  font-weight: 400;
   transition:
     opacity 3s ease,
     letter-spacing 5s ease;
