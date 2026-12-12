@@ -24,34 +24,38 @@ function rotateHint() {
 
     hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
 
-    const oldLayer = document.createElement('span');
-    const newLayer = document.createElement('span');
+    function createLayer(text, className) {
+        const layer = document.createElement('span');
+        layer.className = `hint-layer ${className}`;
 
-    oldLayer.textContent = oldText;
-    newLayer.textContent = newText;
+        [...text].forEach((character, index) => {
+            const char = document.createElement('span');
+            char.className = 'hint-char';
+            char.textContent = character === ' ' ? '\u00a0' : character;
+
+            const angle = (index * 137.5) * Math.PI / 180;
+            const distance = 5 + (index % 4) * 4;
+
+            char.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+            char.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+            char.style.setProperty('--rot', `${(index % 2 ? 1 : -1) * 12}deg`);
+            char.style.animationDelay = `${index * 25}ms`;
+
+            layer.appendChild(char);
+        });
+
+        return layer;
+    }
+
+    const oldLayer = createLayer(oldText, 'hint-out');
+    const newLayer = createLayer(newText, 'hint-in');
 
     hint.replaceChildren(oldLayer, newLayer);
 
-    oldLayer.style.opacity = '1';
-    oldLayer.style.filter = 'blur(0px)';
-
-    newLayer.style.opacity = '0';
-    newLayer.style.filter = 'blur(8px)';
-
-    // Force the browser to register the initial visual states.
-    void hint.offsetHeight;
-
-    requestAnimationFrame(() => {
-        oldLayer.style.opacity = '0';
-        oldLayer.style.filter = 'blur(8px)';
-
-        newLayer.style.opacity = '1';
-        newLayer.style.filter = 'blur(0px)';
-    });
-
     setTimeout(() => {
-        hint.textContent = newText;
-    }, 1800);
+        hint.replaceChildren(newLayer);
+        newLayer.className = 'hint-layer';
+    }, 2400);
 }
 
 rotateHint();
