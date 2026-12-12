@@ -44,8 +44,15 @@ body {
 }
 
 .hint {
-  margin-top: 3rem;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
   color: #777;
+  text-align: center;
   animation: blink 3s infinite;
 }
 
