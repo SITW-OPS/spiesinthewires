@@ -19,13 +19,36 @@ let hintIndex = 0;
 function rotateHint() {
     if (!hint) return;
 
-    hint.style.opacity = '0';
+    const oldText = hint.textContent;
+    const newText = HINT_MESSAGES[hintIndex];
+
+    hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
+
+    const oldLayer = document.createElement('span');
+    oldLayer.textContent = oldText;
+
+    const newLayer = document.createElement('span');
+    newLayer.textContent = newText;
+
+    hint.replaceChildren(oldLayer, newLayer);
+
+    oldLayer.style.opacity = '1';
+    oldLayer.style.filter = 'blur(0px)';
+
+    newLayer.style.opacity = '0';
+    newLayer.style.filter = 'blur(8px)';
+
+    requestAnimationFrame(() => {
+        oldLayer.style.opacity = '0';
+        oldLayer.style.filter = 'blur(8px)';
+
+        newLayer.style.opacity = '1';
+        newLayer.style.filter = 'blur(0px)';
+    });
 
     setTimeout(() => {
-        hint.textContent = HINT_MESSAGES[hintIndex];
-        hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
-        hint.style.opacity = '1';
-    }, 1200);
+        hint.textContent = newText;
+    }, 1700);
 }
 
 rotateHint();
