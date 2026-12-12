@@ -17,10 +17,15 @@ const HINT_MESSAGES = [
 let hintIndex = 0;
 
 function rotateHint() {
-  if (!hint) return;
+    if (!hint) return;
 
-  hint.textContent = HINT_MESSAGES[hintIndex];
-  hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
+    hint.style.opacity = '0';
+
+    setTimeout(() => {
+        hint.textContent = HINT_MESSAGES[hintIndex];
+        hintIndex = (hintIndex + 1) % HINT_MESSAGES.length;
+        hint.style.opacity = '1';
+    }, 300);
 }
 
 rotateHint();
