@@ -54,7 +54,8 @@ body {
   margin: 0;
   color: #777;
   text-align: center;
-  animation: blink 3s infinite;
+  opacity: 1;
+transition: opacity 0.3s ease;
 }
 
 #release {
