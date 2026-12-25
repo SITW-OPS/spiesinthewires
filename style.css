@@ -239,3 +239,28 @@ body {
     opacity 1.6s ease,
     filter 1.6s ease;
 }
+#release {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: start;
+}
+
+.release-column {
+  text-align: center;
+}
+
+.release-column .release-entry + .release-entry {
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 600px) {
+  #release {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+}
