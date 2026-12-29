@@ -273,3 +273,23 @@ document.body.addEventListener('click', () => {
 
   beginReception();
 }, { once: true });
+
+
+// Discreet access to the internal designation register.
+const registerToggle = document.getElementById('system-register-toggle');
+const systemRegister = document.getElementById('system-register');
+
+if (registerToggle && systemRegister) {
+  registerToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = registerToggle.getAttribute('aria-expanded') === 'true';
+    registerToggle.setAttribute('aria-expanded', String(!isOpen));
+    registerToggle.textContent = isOpen ? '[+]' : '[−]';
+    registerToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Open system designation register' : 'Close system designation register'
+    );
+    systemRegister.classList.toggle('open', !isOpen);
+    systemRegister.setAttribute('aria-hidden', String(isOpen));
+  });
+}
