@@ -455,23 +455,3 @@ body {
     margin-top: 0.75rem;
   }
 }
-
-/* RELEASE MARKER */
-.release-upcoming .release-title::before {
-  content: "+";
-  display: block;
-  margin: 0 auto 0.55rem;
-  color: #eee;
-  font-family: Courier New, monospace;
-  font-size: 0.7rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-  animation: release-marker-pulse 4.8s ease-in-out infinite;
-}
-
-@keyframes release-marker-pulse {
-  0%, 100% { opacity: 0.12; }
-  50% { opacity: 0.9; }
-}
-
