@@ -457,7 +457,7 @@ body {
 }
 
 /* RELEASE MARKER */
-.release-title::before {
+.release-upcoming .release-title::before {
   content: "+";
   display: block;
   margin: 0 auto 0.55rem;
