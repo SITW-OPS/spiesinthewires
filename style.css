@@ -269,7 +269,7 @@ body {
 /* SYSTEM DESIGNATION REGISTER */
 #system-register-toggle {
   display: block;
-  margin: 1.5rem auto 0;
+  margin: 1.2rem auto 1.1rem;
   padding: 0.25rem 0.5rem;
   border: 0;
   background: transparent;
@@ -280,11 +280,16 @@ body {
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 2s ease, color 1.5s ease;
+  transition: opacity 2s ease, color 1.5s ease, text-shadow 1.5s ease;
+  animation: register-marker-glow 4.8s ease-in-out infinite;
 }
-#release.visible ~ #system-register-toggle {
+#system-register-toggle.visible {
   opacity: 1;
   pointer-events: auto;
+}
+@keyframes register-marker-glow {
+  0%, 100% { color: #555; text-shadow: 0 0 2px rgba(255,255,255,0.08); }
+  50% { color: #ddd; text-shadow: 0 0 7px rgba(255,255,255,0.42), 0 0 15px rgba(255,255,255,0.16); }
 }
 #system-register-toggle:hover,
 #system-register-toggle:focus-visible { color: #ddd; }
