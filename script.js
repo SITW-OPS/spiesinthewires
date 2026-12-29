@@ -255,6 +255,10 @@ title.classList.add('visible');
     release.classList.add('visible');
     release.setAttribute('aria-hidden', 'false');
   }
+
+  if (registerToggle) {
+    registerToggle.classList.add('visible');
+  }
 }
 
 player.addEventListener('timeupdate', handleTransmissionProgress);
