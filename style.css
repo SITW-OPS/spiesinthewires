@@ -393,3 +393,66 @@ body {
   }
 }
 
+/* LANDSCAPE COMPOSITION: keep the complete transmission within the viewport */
+@media screen and (orientation: landscape) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    padding-top: 3vh;
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  #sitw-logo {
+    width: 145px;
+    margin-bottom: 0.8rem;
+  }
+
+  #status {
+    margin-top: 0.8rem;
+  }
+
+  #release {
+    margin-top: 1.35rem;
+    column-gap: 2rem;
+    row-gap: 0.8rem;
+  }
+
+  .release-column .release-entry + .release-entry {
+    margin-top: 1rem;
+  }
+
+  .release-code {
+    margin-bottom: 0.45rem;
+  }
+
+  .release-title {
+    margin-bottom: 0.55rem;
+  }
+
+  #system-register-toggle {
+    margin-top: 0.65rem;
+  }
+
+  #system-register {
+    margin-top: 0.4rem;
+    padding: 0.75rem 1.2rem;
+  }
+
+  #system-register.open {
+    max-height: 260px;
+  }
+
+  .register-entry {
+    margin-top: 0.65rem;
+  }
+
+  .register-foot {
+    margin-top: 0.75rem;
+  }
+}
+
