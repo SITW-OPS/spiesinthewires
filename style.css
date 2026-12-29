@@ -344,3 +344,52 @@ body {
   #system-register { max-width: calc(100vw - 4rem); }
   .register-description { overflow-wrap: anywhere; }
 }
+
+/* LANDSCAPE VIEWPORT: allow the full archive and register to be reached */
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+}
+
+body {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 4rem;
+}
+
+@media screen and (orientation: landscape) and (max-height: 700px) {
+  body {
+    padding-top: 5vh;
+    padding-bottom: 4rem;
+  }
+
+  #sitw-logo {
+    width: 145px;
+    margin-bottom: 1rem;
+  }
+
+  #status {
+    margin-top: 1rem;
+  }
+
+  #release {
+    margin-top: 1.6rem;
+    column-gap: 2rem;
+    row-gap: 1.2rem;
+  }
+
+  .release-column .release-entry + .release-entry {
+    margin-top: 1.2rem;
+  }
+
+  #system-register-toggle {
+    margin-top: 1rem;
+  }
+
+  #system-register.open {
+    max-height: 500px;
+  }
+}
+
